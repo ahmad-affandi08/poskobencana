@@ -1,26 +1,125 @@
 @import "tailwindcss";
+@plugin "daisyui";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Identitas visual: papan posko lapangan.
+  Tinta navy di atas papan putih, oranye keselamatan untuk aksi, biru terpal untuk tautan,
+  dan hijau/kuning/merah seperti label triase untuk status.
+*/
+@plugin "daisyui/theme" {
+  name: "posko";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #e9edf0;
+  --color-base-300: #c5ced6;
+  --color-base-content: #14213d;
+  --color-primary: #f25c05;
+  --color-primary-content: #14213d;
+  --color-secondary: #14213d;
+  --color-secondary-content: #ffffff;
+  --color-accent: #1f55c4;
+  --color-accent-content: #ffffff;
+  --color-neutral: #14213d;
+  --color-neutral-content: #ffffff;
+  --color-info: #1f55c4;
+  --color-info-content: #ffffff;
+  --color-success: #1e9e57;
+  --color-success-content: #ffffff;
+  --color-warning: #f2c200;
+  --color-warning-content: #14213d;
+  --color-error: #d7263d;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 2px;
+  --depth: 0;
+  --noise: 0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-isi), system-ui, sans-serif;
+  --font-display: var(--font-judul), Impact, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    font-family: var(--font-isi), system-ui, sans-serif;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Lembar formulir: bingkai tinta, sudut siku, tanpa bayangan */
+  .lembar {
+    border: 2px solid var(--color-secondary);
+    background: var(--color-base-100);
+  }
+  .lembar-kepala {
+    border-bottom: 2px solid var(--color-secondary);
+    background: var(--color-secondary);
+    color: var(--color-secondary-content);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-judul), Impact, sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+  }
+  .judul {
+    font-family: var(--font-judul), Impact, sans-serif;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  /* Tabel seperti formulir cetak */
+  .table thead th {
+    border-bottom: 2px solid var(--color-secondary);
+    color: var(--color-secondary);
+    font-weight: 700;
+  }
+  .table :where(tbody tr) {
+    border-color: var(--color-base-300);
+  }
+  /* Label status ala label triase */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 2px solid var(--color-secondary);
+    padding: 0 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+    background: var(--color-base-100);
+  }
+  .tag > i {
+    width: 0.7rem;
+    height: 0.7rem;
+    background: currentColor;
+    border: 2px solid var(--color-secondary);
+  }
+}
+
+/* Peta: tile abu-abu agar pin triase yang menonjol */
+.leaflet-container {
+  font-family: inherit;
+  background: var(--color-base-200);
+}
+.leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.92) brightness(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
