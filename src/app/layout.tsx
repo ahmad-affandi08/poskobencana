@@ -18,8 +18,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" data-theme="posko" className={`${isi.variable} ${judul.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-base-200 text-base-content">
+        <a href="#isi" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[100] focus:bg-primary focus:px-3 focus:py-2 focus:font-bold focus:text-primary-content">
+          Lewati ke konten
+        </a>
         <Navbar />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:py-10">{children}</main>
+        <main id="isi" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:py-10">{children}</main>
         <footer className="border-t-2 border-secondary bg-base-100">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-sm">
             <span className="judul text-xl">PoskoBencana</span>

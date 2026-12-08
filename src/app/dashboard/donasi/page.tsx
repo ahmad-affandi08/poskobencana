@@ -3,6 +3,7 @@ import { PilihPosko } from "@/components/pilih-posko";
 import { Judul, Kembali, Kosong, Pesan } from "@/components/ui";
 import { konteksStaf } from "@/lib/konteks";
 import { angka, waktu } from "@/lib/util";
+import { Tombol } from "@/components/tombol";
 
 export default async function DonasiStaf({ searchParams }: PageProps<"/dashboard/donasi">) {
   const sp = await searchParams;
@@ -28,7 +29,7 @@ export default async function DonasiStaf({ searchParams }: PageProps<"/dashboard
       <h2 className="judul mb-2 text-3xl">Menunggu konfirmasi ({menunggu.length})</h2>
       {menunggu.length ? (
         <div className="mb-8 lembar overflow-x-auto">
-          <table className="table">
+          <table className="table table-tumpuk">
             <thead>
               <tr>
                 <th>Donatur</th>
@@ -40,16 +41,16 @@ export default async function DonasiStaf({ searchParams }: PageProps<"/dashboard
             <tbody>
               {menunggu.map((d) => (
                 <tr key={d.id}>
-                  <td>{d.profil?.nama ?? "-"}</td>
-                  <td>
+                  <td data-label="Donatur">{d.profil?.nama ?? "-"}</td>
+                  <td data-label="Barang">
                     {angka(d.jumlah)} {d.kebutuhan?.satuan} {d.kebutuhan?.nama_barang}
                   </td>
-                  <td>{d.estimasi_kirim ?? "-"}</td>
+                  <td data-label="Perkiraan kirim">{d.estimasi_kirim ?? "-"}</td>
                   <td>
                     <form action={konfirmasiDonasi}>
                       <Kembali href={k.kembali} />
                       <input type="hidden" name="id" value={d.id} />
-                      <button className="btn btn-success btn-sm">Barang diterima</button>
+                      <Tombol className="btn btn-success btn-sm">Barang diterima</Tombol>
                     </form>
                   </td>
                 </tr>

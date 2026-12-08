@@ -5,6 +5,7 @@ import { masuk } from "@/app/actions";
 import { IlustrasiKeluarga } from "@/components/ilustrasi";
 import { Kembali, Pesan } from "@/components/ui";
 import { ambilProfil } from "@/lib/auth";
+import { Tombol } from "@/components/tombol";
 
 export const metadata: Metadata = { title: "Masuk" };
 
@@ -26,7 +27,7 @@ export default async function Masuk({ searchParams }: PageProps<"/masuk">) {
             <span className="mb-1 block text-sm font-medium">Kata sandi</span>
             <input name="sandi" type="password" required autoComplete="current-password" className="input w-full" />
           </label>
-          <button className="btn btn-primary">Masuk</button>
+          <Tombol className="btn btn-primary">Masuk</Tombol>
           <p className="text-sm text-base-content/70">
             Belum punya akun?{" "}
             <Link href="/daftar" className="link link-accent font-bold">

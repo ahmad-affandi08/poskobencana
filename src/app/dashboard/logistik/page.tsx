@@ -4,6 +4,7 @@ import { PilihPosko } from "@/components/pilih-posko";
 import { Judul, Kembali, Kosong, Pesan } from "@/components/ui";
 import { konteksStaf } from "@/lib/konteks";
 import { angka, waktu } from "@/lib/util";
+import { Tombol } from "@/components/tombol";
 
 export default async function Logistik({ searchParams }: PageProps<"/dashboard/logistik">) {
   const sp = await searchParams;
@@ -63,7 +64,7 @@ export default async function Logistik({ searchParams }: PageProps<"/dashboard/l
                 <input name="catatan" maxLength={300} placeholder="mis. dapur umum" className="input w-full" />
               </label>
             </div>
-            <button className="btn btn-primary self-start">Simpan transaksi</button>
+            <Tombol className="btn btn-primary self-start">Simpan transaksi</Tombol>
           </div>
         </form>
         <IlustrasiStok className="hidden w-full self-center lg:block" />
@@ -77,14 +78,14 @@ export default async function Logistik({ searchParams }: PageProps<"/dashboard/l
           <input name="nama" required placeholder="Nama barang" aria-label="Nama barang" className="input w-full sm:col-span-2" />
           <input name="satuan" required placeholder="Satuan (kg, dus…)" aria-label="Satuan" className="input w-full" />
           <input name="stok_minimum" type="number" min={0} defaultValue={0} aria-label="Stok minimum" title="Stok minimum" className="input w-full" />
-          <button className="btn btn-outline sm:col-span-4">Tambah barang</button>
+          <Tombol className="btn btn-outline sm:col-span-4">Tambah barang</Tombol>
         </form>
       </details>
 
       <h2 className="judul mb-2 text-3xl">Stok saat ini</h2>
       {barang.length ? (
         <div className="mb-8 lembar overflow-x-auto">
-          <table className="table">
+          <table className="table table-tumpuk">
             <thead>
               <tr>
                 <th>Barang</th>
@@ -96,12 +97,12 @@ export default async function Logistik({ searchParams }: PageProps<"/dashboard/l
             <tbody>
               {barang.map((b) => (
                 <tr key={b.id}>
-                  <td className="font-medium">{b.nama}</td>
-                  <td>
+                  <td data-label="Barang" className="font-medium">{b.nama}</td>
+                  <td data-label="Stok">
                     {angka(b.stok)} {b.satuan}
                   </td>
-                  <td>{angka(b.stok_minimum)}</td>
-                  <td>{b.stok <= b.stok_minimum ? <span className="badge badge-warning">Menipis</span> : <span className="badge badge-success badge-soft">Aman</span>}</td>
+                  <td data-label="Minimum">{angka(b.stok_minimum)}</td>
+                  <td data-label="Status">{b.stok <= b.stok_minimum ? <span className="badge badge-warning">Menipis</span> : <span className="badge badge-success badge-soft">Aman</span>}</td>
                 </tr>
               ))}
             </tbody>

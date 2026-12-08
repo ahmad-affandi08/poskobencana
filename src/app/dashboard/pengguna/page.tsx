@@ -2,6 +2,7 @@ import { ubahPengguna } from "@/app/actions";
 import { Judul, Kembali, Pesan } from "@/components/ui";
 import { wajibPeran } from "@/lib/auth";
 import { supabaseServer } from "@/lib/supabase/server";
+import { Tombol } from "@/components/tombol";
 
 export default async function Pengguna({ searchParams }: PageProps<"/dashboard/pengguna">) {
   const saya = await wajibPeran("admin");
@@ -17,7 +18,7 @@ export default async function Pengguna({ searchParams }: PageProps<"/dashboard/p
       <Judul judul="Pengguna" isi="Tugaskan petugas ke posko atau ubah peran. Pendaftar baru otomatis menjadi donatur." />
       <Pesan sp={sp} />
       <div className="lembar overflow-x-auto">
-        <table className="table">
+        <table className="table table-tumpuk">
           <thead>
             <tr>
               <th>Pengguna</th>
@@ -27,11 +28,11 @@ export default async function Pengguna({ searchParams }: PageProps<"/dashboard/p
           <tbody>
             {profil?.map((p) => (
               <tr key={p.id}>
-                <td>
+                <td data-label="Pengguna">
                   <p className="font-medium">{p.nama}</p>
                   <p className="text-xs text-base-content/70">{p.email}</p>
                 </td>
-                <td>
+                <td data-label="Peran dan posko">
                   {p.id === saya.id ? (
                     <span className="badge badge-primary">{p.peran} (Anda)</span>
                   ) : (
@@ -51,7 +52,7 @@ export default async function Pengguna({ searchParams }: PageProps<"/dashboard/p
                           </option>
                         ))}
                       </select>
-                      <button className="btn btn-sm">Simpan</button>
+                      <Tombol className="btn btn-sm">Simpan</Tombol>
                     </form>
                   )}
                 </td>

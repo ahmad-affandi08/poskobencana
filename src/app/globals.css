@@ -108,6 +108,49 @@
   }
 }
 
+@layer components {
+  /* Tabel jadi daftar bertumpuk di layar kecil: aksi di baris tidak lagi terpotong */
+  @media (max-width: 639px) {
+    .table-tumpuk thead {
+      display: none;
+    }
+    .table-tumpuk,
+    .table-tumpuk tbody,
+    .table-tumpuk tr,
+    .table-tumpuk td {
+      display: block;
+      width: 100%;
+    }
+    .table-tumpuk tr {
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid var(--color-base-300);
+    }
+    .table-tumpuk tr:last-child {
+      border-bottom: 0;
+    }
+    .table-tumpuk td {
+      padding: 0.2rem 0;
+      border: 0;
+    }
+    .table-tumpuk td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+    }
+  }
+}
+
+/* Layar sentuh: target ketuk minimal 44px */
+@media (pointer: coarse) {
+  .btn,
+  .input,
+  .select {
+    min-height: 2.75rem;
+  }
+}
+
 /* Peta: tile abu-abu agar pin triase yang menonjol */
 .leaflet-container {
   font-family: inherit;

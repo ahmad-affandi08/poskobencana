@@ -3,6 +3,7 @@ import { PilihPosko } from "@/components/pilih-posko";
 import { BadgeUrgensi, Judul, Kembali, Kosong, Pesan, Progres } from "@/components/ui";
 import { konteksStaf } from "@/lib/konteks";
 import { angka } from "@/lib/util";
+import { Tombol } from "@/components/tombol";
 
 export default async function Kebutuhan({ searchParams }: PageProps<"/dashboard/kebutuhan">) {
   const sp = await searchParams;
@@ -32,13 +33,13 @@ export default async function Kebutuhan({ searchParams }: PageProps<"/dashboard/
               <option value="rendah">Rendah</option>
             </select>
           </div>
-          <button className="btn btn-primary self-start">Tambah</button>
+          <Tombol className="btn btn-primary self-start">Tambah</Tombol>
         </div>
       </form>
 
       {data?.length ? (
         <div className="lembar overflow-x-auto">
-          <table className="table">
+          <table className="table table-tumpuk">
             <thead>
               <tr>
                 <th>Barang</th>
@@ -50,11 +51,11 @@ export default async function Kebutuhan({ searchParams }: PageProps<"/dashboard/
             <tbody>
               {data.map((x) => (
                 <tr key={x.id}>
-                  <td className="font-medium">{x.nama_barang}</td>
-                  <td>
+                  <td data-label="Barang" className="font-medium">{x.nama_barang}</td>
+                  <td data-label="Urgensi">
                     <BadgeUrgensi nilai={x.urgensi} />
                   </td>
-                  <td>
+                  <td data-label="Terpenuhi">
                     <Progres nilai={x.jumlah_terpenuhi} maks={x.jumlah_dibutuhkan} warna="progress-accent" />
                     <span className="text-xs text-base-content/70">
                       {angka(x.jumlah_terpenuhi)} / {angka(x.jumlah_dibutuhkan)} {x.satuan}
@@ -64,7 +65,7 @@ export default async function Kebutuhan({ searchParams }: PageProps<"/dashboard/
                     <form action={hapusKebutuhan}>
                       <Kembali href={k.kembali} />
                       <input type="hidden" name="id" value={x.id} />
-                      <button className="btn btn-ghost btn-xs text-error">Hapus</button>
+                      <Tombol className="btn btn-ghost btn-xs text-error" konfirmasi="Hapus kebutuhan ini dari papan?">Hapus</Tombol>
                     </form>
                   </td>
                 </tr>

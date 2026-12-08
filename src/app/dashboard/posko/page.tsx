@@ -2,6 +2,7 @@ import { tambahPosko, ubahStatusPosko } from "@/app/actions";
 import { Judul, Kembali, Pesan } from "@/components/ui";
 import { wajibPeran } from "@/lib/auth";
 import { supabaseServer } from "@/lib/supabase/server";
+import { Tombol } from "@/components/tombol";
 
 export default async function KelolaPosko({ searchParams }: PageProps<"/dashboard/posko">) {
   await wajibPeran("admin");
@@ -26,12 +27,12 @@ export default async function KelolaPosko({ searchParams }: PageProps<"/dashboar
             <input name="kapasitas" type="number" min={1} required placeholder="Kapasitas (jiwa)" aria-label="Kapasitas" className="input w-full" />
             <input name="kontak" placeholder="Kontak (opsional)" aria-label="Kontak" className="input w-full" />
           </div>
-          <button className="btn btn-primary self-start">Tambah posko</button>
+          <Tombol className="btn btn-primary self-start">Tambah posko</Tombol>
         </div>
       </form>
 
       <div className="lembar overflow-x-auto">
-        <table className="table">
+        <table className="table table-tumpuk">
           <thead>
             <tr>
               <th>Posko</th>
@@ -42,12 +43,12 @@ export default async function KelolaPosko({ searchParams }: PageProps<"/dashboar
           <tbody>
             {data?.map((p) => (
               <tr key={p.id}>
-                <td>
+                <td data-label="Posko">
                   <p className="font-medium">{p.nama}</p>
                   <p className="text-xs text-base-content/70">{p.alamat}</p>
                 </td>
-                <td>{p.kapasitas}</td>
-                <td>
+                <td data-label="Kapasitas">{p.kapasitas}</td>
+                <td data-label="Status">
                   <form action={ubahStatusPosko} className="join">
                     <Kembali href="/dashboard/posko" />
                     <input type="hidden" name="id" value={p.id} />
@@ -56,7 +57,7 @@ export default async function KelolaPosko({ searchParams }: PageProps<"/dashboar
                       <option value="penuh">Penuh</option>
                       <option value="tutup">Tutup</option>
                     </select>
-                    <button className="btn btn-sm join-item">Simpan</button>
+                    <Tombol className="btn btn-sm join-item">Simpan</Tombol>
                   </form>
                 </td>
               </tr>

@@ -62,7 +62,7 @@ export default async function DetailPosko({ params }: PageProps<"/posko/[id]">) 
         <h2 className="judul text-3xl">Papan kebutuhan bantuan</h2>
         {daftar.length ? (
           <div className="lembar overflow-x-auto">
-            <table className="table">
+            <table className="table table-tumpuk">
               <thead>
                 <tr>
                   <th>Barang</th>
@@ -76,16 +76,16 @@ export default async function DetailPosko({ params }: PageProps<"/posko/[id]">) 
                   const sisa = k.jumlah_dibutuhkan - k.jumlah_terpenuhi;
                   return (
                     <tr key={k.id}>
-                      <td>
+                      <td data-label="Barang">
                         <div className="flex items-center gap-3">
                           <Piktogram nama={k.nama_barang} className="size-11" />
                           <span className="font-bold">{k.nama_barang}</span>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Urgensi">
                         <BadgeUrgensi nilai={k.urgensi} />
                       </td>
-                      <td>
+                      <td data-label="Terpenuhi">
                         <Progres nilai={k.jumlah_terpenuhi} maks={k.jumlah_dibutuhkan} warna={sisa === 0 ? "progress-success" : "progress-accent"} />
                         <span className="text-xs text-base-content/70">
                           {angka(k.jumlah_terpenuhi)} / {angka(k.jumlah_dibutuhkan)} {k.satuan}

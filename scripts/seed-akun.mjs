@@ -13,9 +13,9 @@ const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABA
 
 const POSKO_1 = "11111111-1111-1111-1111-111111111111";
 const akun = [
-  { email: "admin@poskobencana.test", nama: "Admin Demo", peran: "admin", posko_id: null },
-  { email: "petugas@poskobencana.test", nama: "Petugas Demo", peran: "petugas", posko_id: POSKO_1 },
-  { email: "donatur@poskobencana.test", nama: "Donatur Demo", peran: "donatur", posko_id: null },
+  { email: "admin@poskobencana.com", nama: "Admin Demo", peran: "admin", posko_id: null },
+  { email: "petugas@poskobencana.com", nama: "Petugas Demo", peran: "petugas", posko_id: POSKO_1 },
+  { email: "donatur@poskobencana.com", nama: "Donatur Demo", peran: "donatur", posko_id: null },
 ];
 
 const baris = [];

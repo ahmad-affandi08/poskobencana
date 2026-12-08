@@ -6,6 +6,7 @@ import { Kembali, Kosong, Pesan } from "@/components/ui";
 import { ambilProfil } from "@/lib/auth";
 import { supabaseServer } from "@/lib/supabase/server";
 import { angka, str, waktu } from "@/lib/util";
+import { Tombol } from "@/components/tombol";
 
 export const metadata: Metadata = { title: "Donasi Logistik" };
 
@@ -73,7 +74,7 @@ export default async function Donasi({ searchParams }: PageProps<"/donasi">) {
                 <input name="estimasi_kirim" type="date" className="input w-full" />
               </label>
             </div>
-            <button className="btn btn-accent">Kirim ikrar donasi</button>
+            <Tombol className="btn btn-accent">Kirim ikrar donasi</Tombol>
           </div>
         </form>
       ) : (
@@ -85,7 +86,7 @@ export default async function Donasi({ searchParams }: PageProps<"/donasi">) {
           <h2 className="judul text-3xl">Donasi saya</h2>
           {saya?.length ? (
             <div className="lembar overflow-x-auto">
-              <table className="table">
+              <table className="table table-tumpuk">
                 <thead>
                   <tr>
                     <th>Barang</th>
@@ -98,13 +99,13 @@ export default async function Donasi({ searchParams }: PageProps<"/donasi">) {
                 <tbody>
                   {saya.map((d) => (
                     <tr key={d.id}>
-                      <td>{d.kebutuhan?.nama_barang}</td>
-                      <td>{d.kebutuhan?.posko?.nama}</td>
-                      <td>
+                      <td data-label="Barang">{d.kebutuhan?.nama_barang}</td>
+                      <td data-label="Posko">{d.kebutuhan?.posko?.nama}</td>
+                      <td data-label="Jumlah">
                         {angka(d.jumlah)} {d.kebutuhan?.satuan}
                       </td>
-                      <td>{waktu(d.dibuat)}</td>
-                      <td>
+                      <td data-label="Dibuat">{waktu(d.dibuat)}</td>
+                      <td data-label="Status">
                         <span className={`badge ${d.status === "diterima" ? "badge-success" : "badge-warning"}`}>{d.status}</span>
                       </td>
                     </tr>

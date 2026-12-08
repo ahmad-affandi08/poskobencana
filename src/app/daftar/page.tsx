@@ -5,6 +5,7 @@ import { daftar } from "@/app/actions";
 import { IlustrasiDonasi } from "@/components/ilustrasi";
 import { Kembali, Pesan } from "@/components/ui";
 import { ambilProfil } from "@/lib/auth";
+import { Tombol } from "@/components/tombol";
 
 export const metadata: Metadata = { title: "Daftar" };
 
@@ -31,7 +32,7 @@ export default async function Daftar({ searchParams }: PageProps<"/daftar">) {
             <span className="mb-1 block text-sm font-medium">Kata sandi (min. 8 karakter)</span>
             <input name="sandi" type="password" required minLength={8} autoComplete="new-password" className="input w-full" />
           </label>
-          <button className="btn btn-primary">Daftar</button>
+          <Tombol className="btn btn-primary">Daftar</Tombol>
           <p className="text-sm text-base-content/70">
             Sudah punya akun?{" "}
             <Link href="/masuk" className="link link-accent font-bold">

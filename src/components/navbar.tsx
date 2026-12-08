@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { keluar } from "@/app/actions";
 import { ambilProfil } from "@/lib/auth";
+import { NavLink } from "@/components/nav-link";
 
 const MENU = [
   { href: "/", teks: "Beranda" },
@@ -35,9 +36,9 @@ export default async function Navbar() {
 
         <nav className="ml-6 hidden gap-1 lg:flex" aria-label="Menu utama">
           {MENU.map((m) => (
-            <Link key={m.href} href={m.href} className="btn btn-ghost btn-sm text-base font-medium text-secondary-content hover:bg-white/15">
+            <NavLink key={m.href} href={m.href} className="btn btn-ghost btn-sm text-base font-medium text-secondary-content hover:bg-white/15">
               {m.teks}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 

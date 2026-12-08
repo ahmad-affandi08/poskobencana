@@ -3,6 +3,7 @@ import { PilihPosko } from "@/components/pilih-posko";
 import { Judul, Kembali, Kosong, Pesan } from "@/components/ui";
 import { konteksStaf } from "@/lib/konteks";
 import { KHUSUS, str, waktu } from "@/lib/util";
+import { Tombol } from "@/components/tombol";
 
 export default async function Pengungsi({ searchParams }: PageProps<"/dashboard/pengungsi">) {
   const sp = await searchParams;
@@ -56,19 +57,19 @@ export default async function Pengungsi({ searchParams }: PageProps<"/dashboard/
               ))}
             </div>
           </fieldset>
-          <button className="btn btn-primary sm:col-span-2">Simpan</button>
+          <Tombol className="btn btn-primary sm:col-span-2">Simpan</Tombol>
         </form>
       </details>
 
       <form className="join mb-4 w-full max-w-md" role="search">
         {k.profil.peran === "admin" && <input type="hidden" name="posko" value={posko.id} />}
         <input name="q" defaultValue={q} placeholder="Cari nama pengungsi…" aria-label="Cari nama pengungsi" className="input join-item w-full" />
-        <button className="btn join-item">Cari</button>
+        <Tombol className="btn join-item">Cari</Tombol>
       </form>
 
       {aktif.length ? (
         <div className="lembar overflow-x-auto">
-          <table className="table">
+          <table className="table table-tumpuk">
             <thead>
               <tr>
                 <th>Nama</th>
@@ -82,22 +83,27 @@ export default async function Pengungsi({ searchParams }: PageProps<"/dashboard/
             <tbody>
               {aktif.map((p) => (
                 <tr key={p.id}>
-                  <td className="font-medium">{p.nama}</td>
-                  <td>{p.umur}</td>
-                  <td>{p.jenis_kelamin}</td>
-                  <td className="space-x-1">
+                  <td data-label="Nama" className="font-medium">
+                    {p.nama}
+                    <span className="block text-sm font-normal text-base-content/70 sm:hidden">
+                      {p.umur} tahun, {p.jenis_kelamin === "L" ? "laki-laki" : "perempuan"}
+                    </span>
+                  </td>
+                  <td data-label="Umur" className="max-sm:hidden">{p.umur}</td>
+                  <td data-label="JK" className="max-sm:hidden">{p.jenis_kelamin}</td>
+                  <td data-label="Kondisi khusus" className="space-x-1">
                     {p.kebutuhan_khusus.length ? p.kebutuhan_khusus.map((n) => (
                       <span key={n} className="badge badge-secondary badge-soft">
                         {n}
                       </span>
                     )) : "-"}
                   </td>
-                  <td className="whitespace-nowrap">{waktu(p.masuk_pada)}</td>
+                  <td data-label="Masuk" className="whitespace-nowrap max-sm:hidden">{waktu(p.masuk_pada)}</td>
                   <td>
                     <form action={keluarkanPengungsi}>
                       <Kembali href={k.kembali} />
                       <input type="hidden" name="id" value={p.id} />
-                      <button className="btn btn-ghost btn-xs">Catat keluar</button>
+                      <Tombol className="btn btn-ghost btn-xs" konfirmasi="Catat pengungsi ini sudah keluar dari posko?">Catat keluar</Tombol>
                     </form>
                   </td>
                 </tr>

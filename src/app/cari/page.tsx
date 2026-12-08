@@ -4,6 +4,7 @@ import { IlustrasiCari } from "@/components/ilustrasi";
 import { Kosong } from "@/components/ui";
 import { supabaseServer } from "@/lib/supabase/server";
 import { str } from "@/lib/util";
+import { Tombol } from "@/components/tombol";
 
 export const metadata: Metadata = { title: "Cari Anggota Keluarga" };
 
@@ -24,7 +25,7 @@ export default async function Cari({ searchParams }: PageProps<"/cari">) {
 
       <form className="join w-full" role="search">
         <input name="q" defaultValue={q} minLength={3} required placeholder="Minimal 3 huruf, contoh: Sutarmi" aria-label="Nama yang dicari" className="input join-item w-full" />
-        <button className="btn btn-primary join-item">Cari</button>
+        <Tombol className="btn btn-primary join-item">Cari</Tombol>
       </form>
 
       {hasil === null ? (
